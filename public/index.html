@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Preparation Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+  <div id="auth" class="auth-container">
+    <div class="auth-card">
+      <h2><i class="fas fa-rocket"></i> Welcome Back</h2>
+      <form id="loginForm" class="auth-form">
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" placeholder="Email" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+      <p>Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+      <form id="signupForm" class="auth-form" style="display:none;">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" id="username" placeholder="Username" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="signupEmail" placeholder="Email" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="signupPassword" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn-primary">Sign up</button>
+      </form>
+    </div>
+  </div>
+  <div id="app" style="display:none;">
+    <header class="header">
+      <div class="header-content">
+        <h1><i class="fas fa-chart-line"></i> Placement Tracker</h1>
+        <div class="header-actions">
+          <button id="themeToggle" class="theme-toggle">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="logoutBtn" class="btn-secondary">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="nav">
+      <button id="dashboardBtn" class="nav-btn active">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+      </button>
+      <button id="tasksBtn" class="nav-btn">
+        <i class="fas fa-tasks"></i> Tasks
+      </button>
+      <button id="topicsBtn" class="nav-btn">
+        <i class="fas fa-code"></i> Topics
+      </button>
+      <button id="certsBtn" class="nav-btn">
+        <i class="fas fa-certificate"></i> Certifications
+      </button>
+      <button id="notesBtn" class="nav-btn">
+        <i class="fas fa-sticky-note"></i> Notes
+      </button>
+      <button id="calendarBtn" class="nav-btn">
+        <i class="fas fa-calendar-alt"></i> Calendar
+      </button>
+      <button id="resourcesBtn" class="nav-btn">
+        <i class="fas fa-book"></i> Resources
+      </button>
+      <button id="achievementsBtn" class="nav-btn">
+        <i class="fas fa-trophy"></i> Achievements
+      </button>
+      <button id="profileBtn" class="nav-btn">
+        <i class="fas fa-user"></i> Profile
+      </button>
+    </nav>
+    <main id="content" class="content">
+      <!-- Content will be loaded here -->
+    </main>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="loading-overlay" style="display: none;">
+    <div class="loading-spinner">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Loading...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Modal Dialog -->
+  <div id="modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button id="modalClose" class="modal-close">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body">
+        <!-- Modal content will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
