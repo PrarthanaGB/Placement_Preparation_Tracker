@@ -167,3 +167,31 @@ exports.changePassword = async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 };
+
+// Forgot password (simple reset flow without email service)
+exports.forgotPassword = async (req, res) => {
+  const { email, newPassword, confirmPassword } = req.body;
+
+  try {
+    if (!email || !newPassword || !confirmPassword) {
+      return res.status(400).json({ message: 'Email, new password, and confirmation are required' });
+    }
+
+    if (newPassword !== confirmPassword) {
+      return res.status(400).json({ message: 'Passwords do not match' });
+    }
+
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(404).json({ message: 'No account found with that email' });
+    }
+
+    user.password = newPassword;
+    await user.save();
+
+    res.json({ message: 'Password reset successful. Please log in with your new password.' });
+  } catch (err) {
+    console.error('❌ Forgot Password Error:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
+};

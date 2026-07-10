@@ -106,9 +106,32 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   hideLoading();
 });
 
-document.getElementById('showSignup').addEventListener('click', () => {
-  document.getElementById('loginForm').style.display = 'none';
-  document.getElementById('signupForm').style.display = 'block';
+function showAuthForm(formId) {
+  const forms = ['loginForm', 'signupForm', 'forgotPasswordForm'];
+  forms.forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.style.display = id === formId ? 'flex' : 'none';
+  });
+
+  const forgotBack = document.getElementById('forgotPasswordBack');
+  if (forgotBack) {
+    forgotBack.style.display = formId === 'forgotPasswordForm' ? 'block' : 'none';
+  }
+}
+
+document.getElementById('showSignup').addEventListener('click', (e) => {
+  e.preventDefault();
+  showAuthForm('signupForm');
+});
+
+document.getElementById('showForgotPassword').addEventListener('click', (e) => {
+  e.preventDefault();
+  showAuthForm('forgotPasswordForm');
+});
+
+document.getElementById('backToLogin').addEventListener('click', (e) => {
+  e.preventDefault();
+  showAuthForm('loginForm');
 });
 
 document.getElementById('signupForm').addEventListener('submit', async (e) => {
@@ -136,6 +159,33 @@ document.getElementById('signupForm').addEventListener('submit', async (e) => {
     }
   } catch (error) {
     showToast('Signup failed. Please try again.', 'error');
+  }
+  hideLoading();
+});
+
+document.getElementById('forgotPasswordForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  showLoading();
+  const email = document.getElementById('resetEmail').value;
+  const newPassword = document.getElementById('resetPassword').value;
+  const confirmPassword = document.getElementById('resetConfirmPassword').value;
+
+  try {
+    const res = await fetch('/api/auth/forgot-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, newPassword, confirmPassword })
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      showToast(data.message, 'success');
+      showAuthForm('loginForm');
+    } else {
+      showToast(data.message, 'error');
+    }
+  } catch (error) {
+    showToast('Password reset failed. Please try again.', 'error');
   }
   hideLoading();
 });

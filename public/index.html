@@ -25,7 +25,8 @@
         </div>
         <button type="submit" class="btn-primary">Login</button>
       </form>
-      <p>Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+      <p class="auth-link"><a href="#" id="showForgotPassword">Forgot password?</a></p>
+      <p class="auth-link">Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
       <form id="signupForm" class="auth-form" style="display:none;">
         <div class="input-group">
           <i class="fas fa-user"></i>
@@ -41,6 +42,22 @@
         </div>
         <button type="submit" class="btn-primary">Sign up</button>
       </form>
+      <form id="forgotPasswordForm" class="auth-form" style="display:none;">
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="resetEmail" placeholder="Registered Email" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="resetPassword" placeholder="New Password" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="resetConfirmPassword" placeholder="Confirm Password" required>
+        </div>
+        <button type="submit" class="btn-primary">Reset Password</button>
+      </form>
+      <p class="auth-link" id="forgotPasswordBack" style="display:none;"><a href="#" id="backToLogin">Back to login</a></p>
     </div>
   </div>
   <div id="app" style="display:none;">

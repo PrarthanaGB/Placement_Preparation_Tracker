@@ -239,6 +239,20 @@ Current frontend features:
 - basic data fetching from APIs
 - chart rendering using `Chart.js`
 
+## Detailed Description and Working of the Project
+
+The Placement Preparation Tracker is designed to help students stay organized during the placement preparation phase. Placement preparation usually involves many activities at the same time, such as practicing coding questions, completing daily tasks, preparing for interviews, learning new concepts, tracking certifications, and keeping important notes. Students often struggle to manage all of these activities in one place. This project solves that problem by providing a centralized platform where they can log in, plan their work, track their progress, and review their achievements.
+
+The system works in a simple and practical way. When a user signs up or logs in, the application creates a secure session using JWT authentication. After authentication, the user is redirected to a dashboard where they can see an overview of their overall preparation progress. The dashboard displays summary information such as the number of coding topics completed, total problems solved, daily task progress, certification completion, and other measurable indicators. This helps the user understand how much progress they have made and what remains to be done.
+
+The project is divided into several functional modules. The task management section allows the user to add daily tasks, mark them as completed, update them, or delete them. The topic tracking section helps the user manage coding topics by assigning a difficulty level, updating status, and tracking the number of problems solved. The certification section lets users save information about courses, platforms, and certification progress. The notes section enables the user to maintain important study notes and update them whenever needed. Together, these features create a complete preparation workflow that is both organized and easy to use.
+
+From a technical perspective, the project follows a full-stack architecture. The backend is built using Node.js and Express, which handles routing, API logic, authentication, and communication with the database. The data layer uses MongoDB with Mongoose, which provides an efficient and flexible schema-based structure for storing user data and progress records. The frontend is built with HTML, CSS, and JavaScript, and it communicates with the backend through REST APIs. The app also supports image upload for profile avatars and uses Chart.js to provide visual progress indicators on the dashboard.
+
+The working flow of the application is as follows. First, the user registers with their basic information and password. The password is encrypted using bcrypt and stored safely in the database. Once logged in, the server generates a JWT token that is used for authenticated requests. When the user performs any action such as adding a task or updating a topic, the frontend sends a request to the backend API, which validates the user and stores or updates the data in MongoDB. The backend then responds with the updated information, and the frontend refreshes the view so the user can see the changes immediately. This modular architecture ensures that each part of the application performs a specific role clearly and efficiently.
+
+In summary, the project combines planning, tracking, and progress visualization into a single web application. It helps users stay disciplined, monitor their placement preparation journey, and improve their productivity. The system is simple enough for everyday use but strong enough to support multiple useful features for student career development.
+
 ## How to Run the Project
 
 ### Install dependencies
